@@ -8,40 +8,44 @@
 <link rel="icon" href="logo.png">
 <!-- Meta description: una o due frasi che descrivono la pagina -->
 <meta name="description" content="Il mio nome: scopri i miei lavori, leggi le domande frequenti e contattami per il tuo progetto.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* COLORI: cambiali qui */
-:root{--sfondo:#f3f4fa;--carta:#fff;--testo:#15172b;--blu:#2a37d6;--giallo:#ffd43b}
-:root.scuro{--sfondo:#121326;--carta:#1e2040;--testo:#eef0ff}
+/* COLORI: cambiali qui. L'idea grafica è un tappetino da taglio, da banco di lavoro */
+:root{--sfondo:#f5f8f6;--carta:#fff;--testo:#14221f;--banco:#0f5c55;--nastro:#f2d14b}
+:root.scuro{--sfondo:#0d1917;--carta:#152523;--testo:#e8f2ef;--banco:#0a433e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--sfondo);color:var(--testo);font:1.05rem/1.6 'Bricolage Grotesque',system-ui,sans-serif}
-.contenitore{width:min(1000px,100% - 40px);margin:auto}
-nav{position:sticky;top:0;background:var(--blu);color:#fff;z-index:1}
-nav .contenitore{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:14px 0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--sfondo);color:var(--testo);font:1.075rem/1.6 'Familjen Grotesk',system-ui,sans-serif}
+.contenitore{width:min(960px,100% - 40px);margin:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--nastro);outline-offset:3px}
+nav{position:sticky;top:0;background:var(--banco);color:#fff;z-index:1;border-bottom:1px solid #fff3}
+nav .contenitore{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 0}
 nav strong{margin-right:auto}
-nav a{color:#fff;text-decoration:none}
+nav a{text-decoration:none}
 nav a:hover{text-decoration:underline}
-button,.bottone{font:inherit;border:2px solid currentColor;border-radius:99px;padding:8px 18px;background:none;color:inherit;cursor:pointer;text-decoration:none}
-.pieno{background:var(--giallo);border-color:var(--giallo);color:#15172b;font-weight:800}
-.hero{background:var(--blu);color:#fff;padding:80px 0 100px}
-h1{font-size:clamp(2.8rem,9vw,6rem);line-height:.95;font-weight:800;max-width:12ch;margin-bottom:24px}
-.hero p{max-width:45ch;margin-bottom:32px}
-section{padding:64px 0}
-h2{font-size:2.2rem;margin-bottom:24px}
+button,.bottone{font:inherit;border:1.5px solid currentColor;border-radius:4px;padding:8px 18px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.pieno{background:var(--nastro);border-color:var(--nastro);color:#14221f;font-weight:700}
+.hero{color:#fff;padding:88px 0 96px;background-color:var(--banco);background-image:linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px),linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.05;letter-spacing:-.02em;max-width:13ch;background:var(--carta);color:var(--testo);padding:24px 32px;transform:rotate(-1.5deg);position:relative;margin-bottom:40px}
+h1::before{content:"";position:absolute;width:110px;height:30px;background:var(--nastro);top:-15px;left:-30px;transform:rotate(-28deg)}
+.hero p{max-width:45ch;margin-bottom:28px}
+section{padding:72px 0 8px}
+section:last-child{padding-bottom:72px}
+h2{font-size:2.2rem;line-height:1.2;margin-bottom:24px}
 .filtri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filtri [aria-pressed=true]{background:var(--testo);color:var(--sfondo);border-color:var(--testo)}
-.griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.scheda{background:var(--carta);border-radius:16px;overflow:hidden}
-.scheda div{height:150px}
-.scheda h3,.scheda p{padding:0 20px}
-.scheda h3{margin-top:16px}
-.scheda p{padding-bottom:20px}
-details{border-bottom:2px solid var(--blu);padding:16px 0}
-summary{cursor:pointer;font-weight:800}
-form{display:grid;gap:12px;max-width:500px}
-input,textarea{font:inherit;padding:12px;border-radius:10px;border:1px solid #888;background:var(--carta);color:var(--testo)}
-footer{background:var(--blu);color:#fff;padding:32px 0}
+.filtri [aria-pressed=true]{background:var(--testo);border-color:var(--testo);color:var(--sfondo)}
+.scheda{display:grid;grid-template-columns:minmax(90px,240px) 1fr;column-gap:28px;align-items:center;padding:20px 0;border-top:1px solid #8886}
+.scheda div{grid-row:span 2;aspect-ratio:4/3}
+.scheda h3{align-self:end;font-size:1.6rem}
+.scheda p{align-self:start}
+details{border-top:1px solid #8886;padding:18px 0}
+summary{cursor:pointer;font-weight:700}
+form{display:grid;gap:12px;max-width:520px;justify-items:start}
+input,textarea{width:100%;font:inherit;padding:12px;border-radius:4px;border:1px solid #888;background:var(--carta);color:var(--testo)}
+footer{background:var(--banco);color:#fff;padding:32px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
