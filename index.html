@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Il mio progetto</title>
+<title>Il mio nome | Creo cose che funzionano</title>
+<!-- Meta description: una o due frasi che descrivono la pagina -->
+<meta name="description" content="Il mio nome: scopri i miei lavori, leggi le domande frequenti e contattami per il tuo progetto.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <style>
 /* COLORI: cambiali qui */
@@ -43,7 +45,7 @@ footer{background:var(--blu);color:#fff;padding:32px 0}
 <body>
 
 <nav><div class="contenitore">
-  <strong id="nome"></strong>
+  <strong>Il mio nome</strong>
   <a href="#lavori">Lavori</a>
   <a href="#domande">Domande</a>
   <a href="#contatti">Contatti</a>
@@ -51,8 +53,8 @@ footer{background:var(--blu);color:#fff;padding:32px 0}
 </div></nav>
 
 <header class="hero"><div class="contenitore">
-  <h1 id="titolo"></h1>
-  <p id="intro"></p>
+  <h1>Creo cose che funzionano</h1>
+  <p>Due righe su chi sei, cosa fai e perché qualcuno dovrebbe contattarti.</p>
   <a class="bottone pieno" href="#lavori">Guarda i lavori</a>
 </div></header>
 
@@ -60,7 +62,24 @@ footer{background:var(--blu);color:#fff;padding:32px 0}
   <section id="lavori">
     <h2>Lavori</h2>
     <div class="filtri" id="filtri"></div>
-    <div class="griglia" id="griglia"></div>
+    <!-- Copia un blocco <article> per aggiungere un lavoro -->
+    <div class="griglia" id="griglia">
+      <article class="scheda" data-categoria="Web">
+        <div style="background:#ff7a59"></div>
+        <h3>Primo progetto</h3>
+        <p>Breve descrizione.</p>
+      </article>
+      <article class="scheda" data-categoria="Foto">
+        <div style="background:#2fbf9b"></div>
+        <h3>Secondo progetto</h3>
+        <p>Breve descrizione.</p>
+      </article>
+      <article class="scheda" data-categoria="Web">
+        <div style="background:#8b6cf0"></div>
+        <h3>Terzo progetto</h3>
+        <p>Breve descrizione.</p>
+      </article>
+    </div>
   </section>
 
   <section id="domande">
@@ -79,43 +98,20 @@ footer{background:var(--blu);color:#fff;padding:32px 0}
   </section>
 </main>
 
-<footer><div class="contenitore" id="piede"></div></footer>
+<footer><div class="contenitore" >© <span id="anno">2026</span> Il mio nome</div></footer>
 
 <script>
-/* ===== MODIFICA QUI I CONTENUTI ===== */
-const SITO = {
-  nome: "Il mio nome",
-  titolo: "Creo cose che funzionano",
-  intro: "Due righe su chi sei, cosa fai e perché qualcuno dovrebbe contattarti.",
-  email: "tua@email.it",
-  lavori: [
-    {titolo:"Primo progetto", categoria:"Web",   testo:"Breve descrizione.", colore:"#ff7a59"},
-    {titolo:"Secondo progetto", categoria:"Foto", testo:"Breve descrizione.", colore:"#2fbf9b"},
-    {titolo:"Terzo progetto", categoria:"Web",   testo:"Breve descrizione.", colore:"#8b6cf0"}
-  ]
-};
-
-/* ===== FUNZIONAMENTO ===== */
+const EMAIL = "tua@email.it"; // cambia qui la tua email
 const $ = id => document.getElementById(id);
-const crea = (tag, testo) => Object.assign(document.createElement(tag), {textContent: testo || ""});
+$("anno").textContent = new Date().getFullYear();
 
-for (const k of ["nome","titolo","intro"]) $(k).textContent = SITO[k];
-$("piede").textContent = "© " + new Date().getFullYear() + " " + SITO.nome;
-
+const schede = [...$("griglia").children];
 function mostra(filtro){
-  $("griglia").replaceChildren(...SITO.lavori
-    .filter(l => filtro === "Tutti" || l.categoria === filtro)
-    .map(l => {
-      const s = crea("article"), img = crea("div");
-      s.className = "scheda";
-      img.style.background = l.colore;
-      s.append(img, crea("h3", l.titolo), crea("p", l.testo));
-      return s;
-    }));
+  for (const s of schede) s.hidden = filtro !== "Tutti" && s.dataset.categoria !== filtro;
   for (const b of $("filtri").children) b.setAttribute("aria-pressed", b.textContent === filtro);
 }
-for (const c of ["Tutti", ...new Set(SITO.lavori.map(l => l.categoria))]) {
-  const b = crea("button", c);
+for (const c of ["Tutti", ...new Set(schede.map(s => s.dataset.categoria))]) {
+  const b = Object.assign(document.createElement("button"), {textContent: c});
   b.onclick = () => mostra(c);
   $("filtri").append(b);
 }
@@ -129,7 +125,7 @@ $("tema").onclick = () => {
 $("modulo").onsubmit = e => {
   e.preventDefault();
   const d = new FormData(e.target);
-  location.href = "mailto:" + SITO.email +
+  location.href = "mailto:" + EMAIL +
     "?subject=" + encodeURIComponent("Messaggio da " + d.get("nome")) +
     "&body=" + encodeURIComponent(d.get("testo"));
 };
