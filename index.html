@@ -197,7 +197,7 @@ const FORM_ID = "a0ca7f19-e719-493f-b2fc-d606781e9dad";
     e.preventDefault();
     const d = new FormData(e.target);
     e.target.querySelector("button").disabled = true;
-    if (attivo && d.get("pubblicità")) {
+    if (attivo) {
       try {
         const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`, {
           method: "POST",
