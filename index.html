@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripetizioni per 4ª e 5ª elementare | Leonardo Tommasi</title>
+<!-- LOGO nella scheda del browser: metti logo.png nella stessa cartella -->
+<link rel="icon" href="logo.png">
+<!-- Meta description: una o due frasi che descrivono la pagina -->
+<meta name="description" content="Ripetizioni di matematica, scienze, storia e geografia per bambini di 4ª e 5ª elementare, a 10 euro l’ora. Contatta la mamma di Leonardo su WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* COLORI: cambiali qui. L'idea grafica è un tappetino da taglio, da banco di lavoro */
+:root{--sfondo:#f5f8f6;--carta:#fff;--testo:#14221f;--banco:#23418f;--nastro:#f2d14b}
+:root.scuro{--sfondo:#0f1424;--carta:#1a2138;--testo:#edf0fa;--banco:#192f69}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--sfondo);color:var(--testo);font:1.075rem/1.6 'Familjen Grotesk',system-ui,sans-serif}
+.contenitore{width:min(960px,100% - 40px);margin:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--nastro);outline-offset:3px}
+nav{position:sticky;top:0;background:var(--banco);color:#fff;z-index:1;border-bottom:1px solid #fff3}
+nav .contenitore{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 0}
+nav strong{margin-right:auto}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+button,.bottone{font:inherit;border:1.5px solid currentColor;border-radius:4px;padding:8px 18px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.pieno{background:var(--nastro);border-color:var(--nastro);color:#14221f;font-weight:700}
+.hero{color:#fff;padding:88px 0 96px;background-color:var(--banco);background-image:linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px),linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.05;letter-spacing:-.02em;max-width:13ch;background:var(--carta);color:var(--testo);padding:24px 32px;transform:rotate(-1.5deg);position:relative;margin-bottom:40px}
+h1::before{content:"";position:absolute;width:110px;height:30px;background:var(--nastro);top:-15px;left:-30px;transform:rotate(-28deg)}
+.hero p{max-width:45ch;margin-bottom:28px}
+section{padding:72px 0 8px}
+section:last-child{padding-bottom:72px}
+h2{font-size:2.2rem;line-height:1.2;margin-bottom:24px}
+.filtri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtri [aria-pressed=true]{background:var(--testo);border-color:var(--testo);color:var(--sfondo)}
+.scheda{display:grid;grid-template-columns:minmax(90px,240px) 1fr;column-gap:28px;align-items:center;padding:20px 0;border-top:1px solid #8886}
+.scheda svg{grid-row:span 2;width:100%;aspect-ratio:4/3;border-radius:4px}
+.scheda h3{align-self:end;font-size:1.6rem}
+.scheda p{align-self:start}
+details{border-top:1px solid #8886;padding:18px 0}
+summary{cursor:pointer;font-weight:700}
+form{display:grid;gap:12px;max-width:520px;justify-items:start}
+input,textarea{width:100%;font:inherit;padding:12px;border-radius:4px;border:1px solid #888;background:var(--carta);color:var(--testo)}
+footer{background:var(--banco);color:#fff;padding:32px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero p{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.4;max-width:28ch}
+label{display:grid;gap:4px;width:100%;font-weight:700}
+.hero{position:relative;overflow:hidden}
+.hero .contenitore{position:relative;z-index:1}
+.parola{display:inline-block}
+.simbolo{position:absolute;font-size:3rem;font-weight:700;color:var(--nastro);opacity:.55;pointer-events:none}
+.barra{position:fixed;top:0;left:0;right:0;height:5px;background:var(--nastro);transform-origin:left;transform:scaleX(0);z-index:20}
+.scheda svg{transition:transform .15s}
+main{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<nav><div class="contenitore">
+  <strong>Ripetizioni con Leonardo</strong>
+  <a href="#lavori">Materie</a>
+  <a href="#domande">Domande</a>
+  <a href="#contatti">Contatti</a>
+  <button id="tema">Tema scuro</button>
+</div></nav>
+
+<header class="hero"><div class="contenitore">
+  <h1>Studiare insieme è più facile</h1>
+  <p>Ciao, sono Leonardo, ho 12 anni e aiuto i bambini di 4ª e 5ª elementare con compiti e ripasso. <strong>10 € all’ora.</strong></p>
+  <a class="bottone pieno wa" href="#contatti">Scrivete a mia mamma su WhatsApp</a>
+</div></header>
+
+<main class="contenitore">
+  <section id="lavori">
+    <h2>Materie</h2>
+    <div class="filtri" id="filtri"></div>
+    <div class="griglia" id="griglia">
+      <article class="scheda" data-categoria="Numeri e natura">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Operazioni e un triangolo su una lavagna" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#1f4d43"/><g fill="#fff" font-family="sans-serif" font-size="34" font-weight="700"><text x="24" y="60">3 + 4 = 7</text><text x="24" y="112">½   × 8</text></g><path d="M150 150L205 150L150 95Z" fill="none" stroke="#f2d14b" stroke-width="6"/></svg>
+        <h3>Matematica</h3>
+        <p>Operazioni, problemi, frazioni e geometria.</p>
+      </article>
+      <article class="scheda" data-categoria="Numeri e natura">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Un microscopio" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#dff3ec"/><g fill="none" stroke="#14221f" stroke-width="12" stroke-linecap="round"><path d="M100 40L128 92"/><path d="M135 70C180 85 178 140 130 148"/><path d="M70 155H180"/><path d="M80 118H135"/></g><circle cx="52" cy="60" r="16" fill="#2fbf9b"/><circle cx="200" cy="45" r="10" fill="#ff7a59"/></svg>
+        <h3>Scienze</h3>
+        <p>Piante, animali, corpo umano ed esperimenti da capire insieme.</p>
+      </article>
+      <article class="scheda" data-categoria="Mondo e passato">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Il Colosseo" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#fbe6c8"/><path d="M30 150V60Q120 25 210 75V150Z" fill="#c98a52"/><g fill="#6b3f22"><path d="M46 94V78a9 9 0 0 1 18 0v16z"/><path d="M46 136V120a9 9 0 0 1 18 0v16z"/><path d="M76 94V78a9 9 0 0 1 18 0v16z"/><path d="M76 136V120a9 9 0 0 1 18 0v16z"/><path d="M106 94V78a9 9 0 0 1 18 0v16z"/><path d="M106 136V120a9 9 0 0 1 18 0v16z"/><path d="M136 94V78a9 9 0 0 1 18 0v16z"/><path d="M136 136V120a9 9 0 0 1 18 0v16z"/><path d="M166 94V78a9 9 0 0 1 18 0v16z"/><path d="M166 136V120a9 9 0 0 1 18 0v16z"/></g><rect x="18" y="150" width="204" height="10" fill="#6b3f22"/></svg>
+        <h3>Storia</h3>
+        <p>Le antiche civiltà, con date e fatti messi in ordine.</p>
+      </article>
+      <article class="scheda" data-categoria="Mondo e passato">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Il mappamondo" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="180" fill="#d8ebfa"/><circle cx="120" cy="90" r="68" fill="#3d9be9"/><path d="M80 45l35 5 8 22-22 14 6 20-20 18-14-30-18-12zM140 62l30-2 14 30-20 10-6 28-18-20 10-20z" fill="#4fae5b"/><ellipse cx="120" cy="90" rx="30" ry="68" fill="none" stroke="#fff8" stroke-width="2"/><path d="M52 90H188" stroke="#fff8" stroke-width="2"/></svg>
+        <h3>Geografia</h3>
+        <p>Cartine, paesaggi e regioni d’Italia.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="domande">
+    <h2>Domande frequenti</h2>
+    <details><summary>Per chi sono le ripetizioni?</summary><p>Per bambini di 4ª e 5ª elementare.</p></details>
+    <details><summary>Quanto costano?</summary><p>10 € all’ora.</p></details>
+    <details><summary>Quando e dove si fanno?</summary><p>Ci si accorda su WhatsApp con mia mamma.</p></details>
+  </section>
+
+  <section id="contatti">
+    <h2>Contatti</h2>
+    <p>Per informazioni e appuntamenti scrivete a mia mamma.</p>
+    <p style="margin-top:20px"><a class="bottone pieno wa" href="#contatti">Apri WhatsApp</a></p>
+  </section>
+</main>
+
+<footer><div class="contenitore">© <span id="anno">2027</span> Ripetizioni con Leonardo Tommasi</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+$("anno").textContent = new Date().getFullYear();
+
+const schede = [...$("griglia").children];
+function mostra(filtro){
+  for (const s of schede) s.hidden = filtro !== "Tutti" && s.dataset.categoria !== filtro;
+  for (const b of $("filtri").children) b.setAttribute("aria-pressed", b.textContent === filtro);
+}
+for (const c of ["Tutti", ...new Set(schede.map(s => s.dataset.categoria))]) {
+  const b = Object.assign(document.createElement("button"), {textContent: c});
+  b.onclick = () => mostra(c);
+  $("filtri").append(b);
+}
+mostra("Tutti");
+
+$("tema").onclick = () => {
+  const scuro = document.documentElement.classList.toggle("scuro");
+  $("tema").textContent = scuro ? "Tema chiaro" : "Tema scuro";
+};
+
+
+// numero spezzato per renderlo meno facile da raccogliere ai programmi di spam
+const wa = "https://wa.me/" + ["39","347","178","1425"].join("") + "?text=" +
+  encodeURIComponent("Buongiorno, vorrei informazioni sulle ripetizioni di Leonardo.");
+for (const a of document.querySelectorAll(".wa")) a.href = wa;
+</script>
+<!-- ANIMAZIONI con la libreria Motion (motion.dev) -->
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+// se la libreria non si carica, o il visitatore preferisce meno movimento, la pagina resta ferma
+if (window.Motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const { animate, inView, stagger, scroll } = Motion;
+  const tutti = s => [...document.querySelectorAll(s)];
+  const nuovo = (padre, classe, testo = "") => padre.appendChild(Object.assign(document.createElement("span"), {className: classe, textContent: testo}));
+
+  // 1. il titolo si compone parola per parola
+  const h1 = document.querySelector(".hero h1");
+  const parole = h1.textContent.trim().split(/\s+/);
+  h1.textContent = "";
+  const span = parole.map(p => { const s = nuovo(h1, "parola", p); h1.append(" "); return s; });
+  animate(span, { opacity: [0, 1], y: [80, 0], rotate: [25, 0], scale: [.4, 1] }, { delay: stagger(.12), type: "spring", bounce: .5, duration: 1 });
+  animate(".hero p, .hero .bottone", { opacity: [0, 1], x: [-60, 0] }, { delay: stagger(.2, { startDelay: .7 }), duration: .7 });
+
+  // 2. simboli delle materie che fluttuano nell'intestazione
+  const hero = document.querySelector(".hero");
+  ["+", "×", "÷", "π", "🌍", "🔬", "🏛️", "✏️"].forEach((t, n) => {
+    const s = nuovo(hero, "simbolo", t);
+    s.setAttribute("aria-hidden", "true");
+    s.style.left = (52 + (n % 4) * 12) + "%";
+    s.style.top = (8 + Math.floor(n / 4) * 62 + (n % 2) * 14) + "%";
+    animate(s, { y: [0, -28, 0], rotate: [-15, 15, -15] }, { duration: 3 + n * .4, repeat: Infinity, ease: "easeInOut" });
+  });
+
+  // 3. barra che si riempie mentre si scorre
+  const barra = nuovo(document.body, "barra");
+  scroll(animate(barra, { scaleX: [0, 1] }, { ease: "linear" }));
+
+  // 4. le materie arrivano ruotando e si inclinano seguendo il mouse
+  tutti(".scheda").forEach((c, n) => {
+    c.style.opacity = 0;
+    inView(c, () => { animate(c, { opacity: [0, 1], x: [n % 2 ? 150 : -150, 0], rotate: [n % 2 ? 8 : -8, 0] }, { type: "spring", bounce: .45, duration: 1 }); }, { amount: .3 });
+    const disegno = c.querySelector("svg");
+    c.addEventListener("pointermove", e => {
+      const r = c.getBoundingClientRect();
+      disegno.style.transform = `perspective(500px) rotateY(${((e.clientX - r.left) / r.width - .5) * 30}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 30}deg) scale(1.08)`;
+    });
+    c.addEventListener("pointerleave", () => disegno.style.transform = "");
+  });
+
+  // 5. titoli e domande compaiono scorrendo
+  tutti("section h2, details").forEach(el => {
+    el.style.opacity = 0;
+    inView(el, () => { animate(el, { opacity: [0, 1], y: [40, 0] }, { duration: .6 }); });
+  });
+
+  // 6. il pulsante in alto pulsa per farsi notare
+  animate(".hero .bottone", { scale: [1, 1.07, 1] }, { duration: 1.6, repeat: Infinity, delay: 1.8 });
+}
+</script>
+</body>
+</html>
