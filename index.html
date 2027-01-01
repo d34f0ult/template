@@ -123,8 +123,8 @@ label.spunta{display:block;font-weight:400}
       <label>Nome <input name="firstname" autocomplete="given-name" required></label>
       <label>Cognome <input name="lastname" autocomplete="family-name" required></label>
       <label>Email <input name="email" type="email" autocomplete="email" required></label>
-      <label class="spunta"><input type="checkbox" required> Sono maggiorenne e ho letto l’informativa privacy qui sotto.</label>
-      <label class="spunta" id="consenso"><input type="checkbo" name="pubblicita"></label>
+      <label class="spunta"><input type="checkbox" name="pubblicità" required> Sono maggiorenne e ho letto l’informativa privacy qui sotto.</label>
+      <label class="spunta" id="consenso"><input type="checkbox"></label>
       <button class="pieno">Continua</button>
     </form>
     <div id="pronto" hidden>
@@ -197,7 +197,7 @@ const FORM_ID = "a0ca7f19-e719-493f-b2fc-d606781e9dad";
     e.preventDefault();
     const d = new FormData(e.target);
     e.target.querySelector("button").disabled = true;
-    if (attivo && d.get("pubblicita")) {
+    if (attivo && d.get("pubblicità")) {
       try {
         const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`, {
           method: "POST",
