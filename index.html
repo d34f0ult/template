@@ -185,28 +185,33 @@ for (const a of document.querySelectorAll(".wa")) a.href = wa;
 </div>
 
 <script>
-// DA COMPILARE con i codici del modulo HubSpot
 const PORTAL_ID = "150097150";
 const FORM_ID = "a0ca7f19-e719-493f-b2fc-d606781e9dad";
 {
   const $ = id => document.getElementById(id);
   const attivo = PORTAL_ID && FORM_ID;
-  $("consenso").hidden = !attivo; // senza i codici non si raccolgono dati
+  $("consenso").hidden = !attivo;
 
   $("modulo").onsubmit = async e => {
     e.preventDefault();
     const d = new FormData(e.target);
     e.target.querySelector("button").disabled = true;
+
     if (attivo) {
       try {
-        const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`, {
+        const r = await fetch(`https://hsforms.com{PORTAL_ID}/${FORM_ID}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fields: ["firstname", "lastname", "email"].map(n => ({ name: n, value: d.get(n) })) })
+          body: JSON.stringify({
+            fields: ["firstname", "lastname", "email"].map(n => ({ name: n, value: d.get(n) }))
+          })
         });
         if (!r.ok) console.error("HubSpot:", await r.text());
-      } catch (errore) { console.error(errore); }
+      } catch (errore) {
+        console.error(errore);
+      }
     }
+
     $("modulo").hidden = true;
     $("pronto").hidden = false;
   };
@@ -228,6 +233,7 @@ const FORM_ID = "a0ca7f19-e719-493f-b2fc-d606781e9dad";
   $("chiudi").onclick = () => $("grazie").hidden = true;
 }
 </script>
+
 
 <!-- ANIMAZIONI con la libreria Motion (motion.dev) -->
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
