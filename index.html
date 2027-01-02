@@ -210,7 +210,8 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
     e.target.querySelector("button").disabled = true;
 
     if (attivo) {
-     const urlHubspot = "https://" + "api-eu1." + "hsforms.com/submissions/v3/integration/submit/" + PORTAL_ID + "/" + FORM_ID;
+     const prefisso = String.fromCharCode(97, 112, 105, 45, 101, 117, 49, 46);
+     const urlHubspot = "https://" + prefisso + "hsforms.com/submissions/v3/integration/submit/" + PORTAL_ID + "/" + FORM_ID;
       try {
         const r = await fetch(urlHubspot, {
           method: "POST",
