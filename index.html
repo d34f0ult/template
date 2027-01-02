@@ -216,8 +216,8 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
       }));
 
       try {
-        const r = await fetch(
-          `https://hsforms.com{PORTAL_ID}/${FORM_ID}`,
+         const r = await fetch(
+          `/submissions/v3/integration/submit/{PORTAL_ID}/${FORM_ID}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
