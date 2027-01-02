@@ -208,14 +208,30 @@ const FORM_ID = "a0ca7f19-e719-493f-b2fc-d606781e9dad";
     e.target.querySelector("button").disabled = true;
 
     if (attivo) {
+      const fields = ["firstname", "lastname", "email"].map(n => ({
+        name: n,
+        value: d.get(n)
+      }));
+      fields.push({
+        name: "pubblicita",
+        value: d.get("pubblicita") ? "true" : "false"
+      });
+
       try {
-        const r = await fetch(`https://hsforms.com{PORTAL_ID}/${FORM_ID}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fields: ["firstname", "lastname", "email"].map(n => ({ name: n, value: d.get(n) }))
-          })
-        });
+        const r = await fetch(
+          `https://hsforms.com{PORTAL_ID}/${FORM_ID}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fields,
+              context: {
+                pageUri: window.location.href,
+                pageName: document.title
+              }
+            })
+          }
+        );
         if (!r.ok) console.error("HubSpot:", await r.text());
       } catch (errore) {
         console.error(errore);
