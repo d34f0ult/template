@@ -210,29 +210,26 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
     e.target.querySelector("button").disabled = true;
 
     if (attivo) {
-      const fields = ["firstname", "lastname", "email"].map(n => ({
-        name: n,
-        value: d.get(n)
-      }));
-
+      const urlHubspot = "https://hsforms.com" + "/submissions/v3/integration/submit/" + PORTAL_ID + "/" + FORM_ID;
       try {
-         const r = await fetch(
-          `/submissions/v3/integration/submit/{PORTAL_ID}/${FORM_ID}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              fields,
-              context: {
-                pageUri: window.location.href,
-                pageName: document.title
-              }
-            })
-          }
-        );
-        if (!r.ok) console.error("HubSpot:", await r.text());
+        const r = await fetch(urlHubspot, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: ["firstname", "lastname", "email"].map(n => ({ name: n, value: d.get(n) })),
+            context: {
+              pageUri: window.location.href,
+              pageName: document.title
+            }
+          })
+        });
+        if (!r.ok) {
+          console.error("Errore HubSpot:", await r.text());
+        } else {
+          console.log("Inviato con successo a HubSpot!");
+        }
       } catch (errore) {
-        console.error(errore);
+        console.error("Errore di rete:", errore);
       }
     }
 
@@ -243,20 +240,12 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
   for (const a of document.querySelectorAll(".scarica")) a.onclick = () => setTimeout(() => {
     $("grazie").hidden = false;
     $("chiudi").focus();
-    if (window.Motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const { animate, stagger } = Motion;
-      animate("#grazie .g", { opacity: [0, 1], y: [60, 0], scale: [.5, 1] }, { delay: stagger(.2), type: "spring", bounce: .5, duration: .9 });
-      for (let i = 0; i < 60; i++) {
-        const c = $("grazie").appendChild(document.createElement("i"));
-        c.style.cssText = `position:absolute;top:-20px;left:${Math.random() * 100}%;width:10px;height:16px;pointer-events:none;background:${["#f2d14b","#ff7a59","#2fbf9b","#fff"][i % 4]}`;
-        animate(c, { y: [0, innerHeight + 60], rotate: [0, Math.random() * 720] }, { duration: 2 + Math.random() * 2, delay: Math.random() }).then(() => c.remove());
-      }
-    }
   }, 800);
 
   $("chiudi").onclick = () => $("grazie").hidden = true;
 }
 </script>
+
 
 
 
