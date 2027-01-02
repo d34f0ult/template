@@ -195,6 +195,7 @@ for (const a of document.querySelectorAll(".wa")) a.href = wa;
 </div>
 
 
+
 <script>
 const PORTAL_ID = "150097150";
 const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
@@ -208,8 +209,9 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
     e.target.querySelector("button").disabled = true;
 
     if (attivo) {
-      const prefisso = String.fromCharCode(97, 112, 105, 45, 101, 117, 49, 46);
-      const urlHubspot = "https://" + prefisso + "hsforms.com" + PORTAL_ID + "/" + FORM_ID;
+      const host = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,45,101,117,49,46,104,115,102,111,114,109,115,46,99,111,109);
+      const path = String.fromCharCode(47,115,117,98,109,105,115,115,105,111,110,115,47,118,51,47,105,110,116,101,103,114,97,116,105,111,110,47,115,117,98,109,105,116,47);
+      const urlHubspot = host + path + PORTAL_ID + "/" + FORM_ID;
       try {
         const r = await fetch(urlHubspot, {
           method: "POST",
@@ -242,7 +244,6 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
   $("chiudi").onclick = () => $("grazie").hidden = true;
 }
 </script>
-
 
 
 
