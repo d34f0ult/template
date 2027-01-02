@@ -194,6 +194,7 @@ for (const a of document.querySelectorAll(".wa")) a.href = wa;
   <button class="g pieno" id="chiudi">Torna alle schede</button>
 </div>
 
+
 <script>
 const PORTAL_ID = "150097150";
 const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
@@ -212,10 +213,6 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
         name: n,
         value: d.get(n)
       }));
-      fields.push({
-        name: "pubblicita",
-        value: d.get("pubblicita") ? "true" : "false"
-      });
 
       try {
         const r = await fetch(
@@ -259,6 +256,7 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
   $("chiudi").onclick = () => $("grazie").hidden = true;
 }
 </script>
+
 
 
 <!-- ANIMAZIONI con la libreria Motion (motion.dev) -->
