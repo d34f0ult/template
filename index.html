@@ -129,7 +129,6 @@ label.spunta{display:block;font-weight:400}
   <label>Cognome <input name="lastname" autocomplete="family-name" required></label>
   <label>Email <input name="email" type="email" autocomplete="email" required></label>
   <label class="spunta"><input type="checkbox" required> Sono maggiorenne e ho letto l’informativa privacy qui sotto.</label>
-  <label class="spunta" id="consenso"><input type="checkbox" name="pubblicita"> Acconsento a ricevere email informative sulle ripetizioni (facoltativo).</label>
   <button class="pieno">Continua</button>
 </form>
     <div id="pronto" hidden>
@@ -202,7 +201,6 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
 {
   const $ = id => document.getElementById(id);
   const attivo = PORTAL_ID && FORM_ID;
-  $("consenso").hidden = !attivo;
 
   $("modulo").onsubmit = async e => {
     e.preventDefault();
@@ -210,8 +208,8 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
     e.target.querySelector("button").disabled = true;
 
     if (attivo) {
-     const prefisso = String.fromCharCode(97, 112, 105, 45, 101, 117, 49, 46);
-     const urlHubspot = "https://" + prefisso + "hsforms.com/submissions/v3/integration/submit/" + PORTAL_ID + "/" + FORM_ID;
+      const prefisso = String.fromCharCode(97, 112, 105, 45, 101, 117, 49, 46);
+      const urlHubspot = "https://" + prefisso + "hsforms.com" + PORTAL_ID + "/" + FORM_ID;
       try {
         const r = await fetch(urlHubspot, {
           method: "POST",
@@ -226,8 +224,6 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
         });
         if (!r.ok) {
           console.error("Errore HubSpot:", await r.text());
-        } else {
-          console.log("Inviato con successo a HubSpot!");
         }
       } catch (errore) {
         console.error("Errore di rete:", errore);
@@ -246,6 +242,7 @@ const FORM_ID = "df29a878-965c-4f65-a3c0-7fd3dc9db662";
   $("chiudi").onclick = () => $("grazie").hidden = true;
 }
 </script>
+
 
 
 
